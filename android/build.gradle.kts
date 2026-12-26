@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
@@ -5,10 +7,10 @@ plugins {
 
 android {
     namespace = "moe.astralsight.astrobox.plugin.cloud_push"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
-        minSdk = 24
+        minSdk = 31
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
     }
@@ -27,15 +29,17 @@ android {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
     }
+}
 
-    kotlinOptions {
-        jvmTarget = "1.8"
+kotlin {
+    compilerOptions {
+        jvmTarget = JvmTarget.JVM_1_8
     }
 }
 
 dependencies {
     implementation(project(":tauri-android"))
-    implementation("androidx.core:core-ktx:1.17.0")
-    implementation(platform("com.google.firebase:firebase-bom:34.7.0"))
+    implementation("androidx.core:core-ktx:1.20.0")
+    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
     implementation("com.google.firebase:firebase-messaging")
 }
